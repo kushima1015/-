@@ -219,6 +219,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 865332611269240235, guid: 5957233588078634a9319250f598c4e2, type: 3}
+      propertyPath: swordSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 865332611269240235, guid: 5957233588078634a9319250f598c4e2, type: 3}
+      propertyPath: swordOffset
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 865332611269240235, guid: 5957233588078634a9319250f598c4e2, type: 3}
+      propertyPath: swordWaitTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 865332611269240235, guid: 5957233588078634a9319250f598c4e2, type: 3}
+      propertyPath: swordChargeTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 865332611269240235, guid: 5957233588078634a9319250f598c4e2, type: 3}
+      propertyPath: swordAttacDistance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5439781322257687961, guid: 5957233588078634a9319250f598c4e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.16954
@@ -320,6 +340,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8724504579226979891, guid: e760f80e03884c6409ad2ca0542435d3, type: 3}
+      propertyPath: BowSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724504579226979891, guid: e760f80e03884c6409ad2ca0542435d3, type: 3}
+      propertyPath: bowWaitTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724504579226979891, guid: e760f80e03884c6409ad2ca0542435d3, type: 3}
+      propertyPath: bowChargeTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724504579226979891, guid: e760f80e03884c6409ad2ca0542435d3, type: 3}
+      propertyPath: bowAttacDistance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724504579226979891, guid: e760f80e03884c6409ad2ca0542435d3, type: 3}
+      propertyPath: bowEscapeDistance
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -336,6 +376,30 @@ PrefabInstance:
     - target: {fileID: 5592369376279878704, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
       propertyPath: m_Name
       value: DushuEnemys
+      objectReference: {fileID: 0}
+    - target: {fileID: 6648275272113758790, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
+      propertyPath: DashSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6648275272113758790, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
+      propertyPath: dushWaitTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6648275272113758790, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
+      propertyPath: dushAttackTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6648275272113758790, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
+      propertyPath: dushChargeTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6648275272113758790, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
+      propertyPath: dushAttackSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6648275272113758790, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
+      propertyPath: dushAttacDistance
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7396915652583282133, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
       propertyPath: m_LocalPosition.x
