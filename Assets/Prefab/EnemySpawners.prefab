@@ -57,7 +57,7 @@ Transform:
   m_GameObject: {fileID: 4243764935058023291}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.16954, y: -0.09519, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -76,7 +76,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42a7b4d7880076741b01a4612bd3f394, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemySpawner
-  EnemySpawners: {fileID: 0}
   DushuEnemys: {fileID: 5592369376279878704, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
-  BowEnemys: {fileID: 0}
-  SwordEnemys: {fileID: 0}
+  BowEnemys: {fileID: 221846304404529161, guid: e760f80e03884c6409ad2ca0542435d3, type: 3}
+  SwordEnemys: {fileID: 7430515199305315746, guid: 5957233588078634a9319250f598c4e2, type: 3}
+  DushEnemyCount: 3
+  BowEnemyCount: 3
+  SwordEnemyCount: 3
+  minX: -8.7
+  maxX: 8.7
+  minY: -4.7
+  maxY: 4.7
