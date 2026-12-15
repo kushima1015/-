@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 7396915652583282133}
   - component: {fileID: 6648275272113758790}
   m_Layer: 0
-  m_Name: DushuEnemys
+  m_Name: DashEnemys
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

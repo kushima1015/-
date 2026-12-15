@@ -76,12 +76,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42a7b4d7880076741b01a4612bd3f394, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemySpawner
-  DushuEnemys: {fileID: 5592369376279878704, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
+  DashEnemys: {fileID: 5592369376279878704, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
   BowEnemys: {fileID: 221846304404529161, guid: e760f80e03884c6409ad2ca0542435d3, type: 3}
   SwordEnemys: {fileID: 7430515199305315746, guid: 5957233588078634a9319250f598c4e2, type: 3}
-  DushEnemyCount: 3
+  DashEnemyCount: 4
   BowEnemyCount: 3
-  SwordEnemyCount: 3
+  SwordEnemyCount: 2
   minX: -8.7
   maxX: 8.7
   minY: -4.7

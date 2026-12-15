@@ -8,7 +8,7 @@ public class enemy : MonoBehaviour
     Vector2 attackDirection;//攻撃開始時に保存した方向
     public enum AttacType//敵の攻撃パターン
     {
-        Dush,   //突進攻撃
+        Dash,   //突進攻撃
         Bow,     //弓攻撃
         Sword   //剣攻撃
     }
@@ -36,9 +36,9 @@ public class enemy : MonoBehaviour
         // プレイヤーと敵自身の距離を求める
         kyori = Vector2.Distance(player.transform.position, transform.position);
 
-        if (attacType== AttacType.Dush)
+        if (attacType== AttacType.Dash)
         {
-            DushAttack();//突進敵の関数
+            DashAttack();//突進敵の関数
         }
         else if (attacType == AttacType.Bow)
         {
@@ -54,7 +54,7 @@ public class enemy : MonoBehaviour
     }
     //-----------------------------------------------------------------------------------
     //突進攻撃のプログラム
-    public enum DushState
+    public enum DashState
     {
         Move,     //playerに近づく
         Charge,   //力を溜める
@@ -63,75 +63,75 @@ public class enemy : MonoBehaviour
     }
     
     [Header("突進攻撃の設定")]
-    public float dushAttacDistance ;//敵の攻撃開始距離
-    public DushState dushState = DushState.Move;
+    public float dashAttacDistance ;//敵の攻撃開始距離
+    public DashState dashState = DashState.Move;
     public float DashSpeed ;//突進攻撃の敵の移動速度  
-    public float dushChargeTime ; // 力を溜める時間
-    public float dushAttackSpeed ;//突進攻撃スピード
-    public float dushAttackTime ;//突進する時間
-    public float dushWaitTime ;//硬直時間
+    public float dashChargeTime ; // 力を溜める時間
+    public float dashAttackSpeed ;//突進攻撃スピード
+    public float dashAttackTime ;//突進する時間
+    public float dashWaitTime ;//硬直時間
    
-    float dushTimer = 0.0f;         // 経過時間を保存する変数
+    float dashTimer = 0.0f;         // 経過時間を保存する変数
    
     //突進敵の関数
-    void DushAttack()
+    void DashAttack()
     {
         //プレイヤーに近づく状態
-        if (dushState == DushState.Move)
+        if (dashState == DashState.Move)
         {
-            if (kyori > dushAttacDistance)
+            if (kyori > dashAttacDistance)
             {
                 //自動でplayerに向かう
                 transform.Translate(direction.x * DashSpeed * Time.deltaTime, direction.y * DashSpeed * Time.deltaTime, 0.0f, Space.World);
             }
             else
             {
-                dushTimer = 0.0f;//タイマーリセット
-                dushState = DushState.Charge;//力を溜める状態に変更する
+                dashTimer = 0.0f;//タイマーリセット
+                dashState = DashState.Charge;//力を溜める状態に変更する
             }
         }
         //溜めの処理
-        else if (dushState == DushState.Charge)
+        else if (dashState == DashState.Charge)
         { 
             //経過時間の加算
-            dushTimer += Time.deltaTime;
+            dashTimer += Time.deltaTime;
 
             //ため終わると
-            if (dushTimer >= dushChargeTime)
+            if (dashTimer >= dashChargeTime)
             {
                 attackDirection = direction;//突進方向の保存
 
-                dushTimer = 0.0f; // タイマーリセット
-                dushState = DushState.Attack;//突進状態へ移行する
+                dashTimer = 0.0f; // タイマーリセット
+                dashState = DashState.Attack;//突進状態へ移行する
             }
         }
         //突進状態の処理
-        else if (dushState == DushState.Attack)
+        else if (dashState == DashState.Attack)
         {
             //経過時間の加算
-            dushTimer += Time.deltaTime;
+            dashTimer += Time.deltaTime;
 
             //移動速度           ↓突進方向
-            transform.Translate(attackDirection.x * dushAttackSpeed * Time.deltaTime, attackDirection.y * dushAttackSpeed * Time.deltaTime, 0.0f, Space.World);
+            transform.Translate(attackDirection.x * dashAttackSpeed * Time.deltaTime, attackDirection.y * dashAttackSpeed * Time.deltaTime, 0.0f, Space.World);
             //突進が終わった後の処理
-            if (dushTimer >= dushAttackTime)
+            if (dashTimer >= dashAttackTime)
             {
-                dushTimer = 0.0f;//タイマーリセット
-                dushState = DushState.Wait;//硬直状態へと移行
+                dashTimer = 0.0f;//タイマーリセット
+                dashState = DashState.Wait;//硬直状態へと移行
             }
 
 
         }
         //攻撃後の硬直処理
-        else if (dushState == DushState.Wait)
+        else if (dashState == DashState.Wait)
         {
             //経過時間の加算
-            dushTimer += Time.deltaTime;
+            dashTimer += Time.deltaTime;
             //硬直状態の後の処理
-            if (dushTimer >= dushWaitTime)
+            if (dashTimer >= dashWaitTime)
             {
-                dushTimer = 0.0f;//タイマーリセット
-                dushState = DushState.Move;//通常状態へと移行
+                dashTimer = 0.0f;//タイマーリセット
+                dashState = DashState.Move;//通常状態へと移行
             }
         }
 
