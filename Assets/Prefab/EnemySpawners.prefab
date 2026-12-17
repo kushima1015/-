@@ -82,7 +82,11 @@ MonoBehaviour:
   DashEnemyCount: 4
   BowEnemyCount: 3
   SwordEnemyCount: 2
+  aliveEnemyCount: 0
   minX: -8.7
   maxX: 8.7
   minY: -4.7
   maxY: 4.7
+  wave: 1
+  maxWaves: 3
+  waveTime: 2

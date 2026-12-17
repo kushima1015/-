@@ -138,13 +138,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemy
   attacType: 0
   kyori: 0
-  dushAttacDistance: 0
-  dushState: 0
-  DashSpeed: 0
-  dushChargeTime: 0
-  dushAttackSpeed: 0
-  dushAttackTime: 0
-  dushWaitTime: 0
+  dashAttacDistance: 1
+  dashState: 0
+  DashSpeed: 1
+  dashChargeTime: 1
+  dashAttackSpeed: 1
+  dashAttackTime: 1
+  dashWaitTime: 1
   bowAttacDistance: 0
   bowState: 0
   BowSpeed: 0

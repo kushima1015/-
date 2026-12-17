@@ -47,13 +47,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemy
   attacType: 2
   kyori: 0
-  dushAttacDistance: 0
-  dushState: 0
+  dashAttacDistance: 0
+  dashState: 0
   DashSpeed: 0
-  dushChargeTime: 0
-  dushAttackSpeed: 0
-  dushAttackTime: 0
-  dushWaitTime: 0
+  dashChargeTime: 0
+  dashAttackSpeed: 0
+  dashAttackTime: 0
+  dashWaitTime: 0
   bowAttacDistance: 0
   bowState: 0
   BowSpeed: 0
@@ -61,12 +61,12 @@ MonoBehaviour:
   bowWaitTime: 0
   bowEscapeDistance: 0
   Arrow: {fileID: 0}
-  swordAttacDistance: 0
+  swordAttacDistance: 2
   swordState: 0
-  swordSpeed: 0
-  swordChargeTime: 0
-  swordWaitTime: 0
-  swordOffset: 0
+  swordSpeed: 1
+  swordChargeTime: 1
+  swordWaitTime: 1
+  swordOffset: 1
   Sword: {fileID: 4507082246298635288, guid: f40b455c92e55f549a851cd39bc5b73d, type: 3}
 --- !u!1 &9221275429988395758
 GameObject:

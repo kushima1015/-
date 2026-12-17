@@ -5,10 +5,16 @@ public class enemyHP : MonoBehaviour
     [Header("敵のHP設定")]
     public float maxHP; // 敵の最大HP
     public float hp;    // 敵の現在のHP
+
+    enemySpawner spawner;//enemySpawnerを取得するための変数
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         hp = maxHP;//最大HPを代入する
+
+        //エネミースポーナーを取得する
+        spawner = FindFirstObjectByType<enemySpawner>();
     }
 
     //HPがなくなると死ぬ
@@ -17,7 +23,7 @@ public class enemyHP : MonoBehaviour
         if (hp <= 0) 
         {
             Destroy(gameObject);//このオブジェクトが消滅する
-
+            spawner.aliveEnemyCount--;//死んだらカウントが減る
         }
     }
     //ダメージをくらう処理
