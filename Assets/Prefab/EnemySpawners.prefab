@@ -87,6 +87,7 @@ MonoBehaviour:
   maxX: 8.7
   minY: -4.7
   maxY: 4.7
+  minSpawnDistance: 1.5
   wave: 1
   maxWaves: 3
   waveTime: 2

@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class enemySpawner : MonoBehaviour
 {
+
+    GameObject player;//player参照用変数
+
     [Header("敵の生成設定")]
     public GameObject DashEnemys;  // 突進型の敵
     public GameObject BowEnemys;   // 弓型の敵
@@ -16,6 +19,7 @@ public class enemySpawner : MonoBehaviour
     public float maxX; // X座標の最大値
     public float minY; // Y座標の最小値
     public float maxY; // Y座標の最大値
+    public float minSpawnDistance; // プレイヤーと敵の生成位置の最低距離
 
     [Header("ウェーブの管理")]
     public int wave = 1;//現在のウェーブ数
@@ -32,10 +36,16 @@ public class enemySpawner : MonoBehaviour
 
     bool isClear = false; // ゲームクリアしたか
 
+    int retryCount = 0;// 座標を選び直した回数
+    int maxRetryCount = 20;// 最大試行回数
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        player = GameObject.FindWithTag("player");//playerを取得する
         aliveEnemyCount = 0;//カウントリセット
+
+        WaveEnemys();//ウェーブごとぼ敵の数を設定する
 
         //敵の種類と生成数を関数に渡す
         SpawnEnemy(DashEnemys, DashEnemyCount);
@@ -61,13 +71,10 @@ public class enemySpawner : MonoBehaviour
                 if (waveTimer >= waveTime)
                 {
                     wave++;//ウェーブが進む
-
+                    WaveEnemys();//ウェーブごとぼ敵の数を設定する
                     //敵の生成数を増やす
-                    DashEnemyCount++;
                     SpawnEnemy(DashEnemys, DashEnemyCount);
-                    BowEnemyCount++;
                     SpawnEnemy(BowEnemys, BowEnemyCount);
-                    SwordEnemyCount++;
                     SpawnEnemy(SwordEnemys, SwordEnemyCount);
 
                     waveTimer = 0.0f;//タイマーリセット
@@ -75,16 +82,13 @@ public class enemySpawner : MonoBehaviour
             }
         }
     }
-
+    //敵を生成する
     void SpawnEnemy(GameObject enemyPrefab, int count)
     {
         //敵を出す
         for (int i = 0; i < count; i++)
         {
-            //ランダムな範囲
-            float x = Random.Range(minX, maxX); //取得した座標の保存(最小、最大)
-            float y = Random.Range(minY, maxY); //取得した座標の保存
-
+            retryCount = 0;// 選び直した回数のリセット
             int side = Random.Range(0, 4);// 出現方向を決定
 
             int minCount = Mathf.Min(upCount, downCount, rightCount, leftCount);
@@ -97,44 +101,104 @@ public class enemySpawner : MonoBehaviour
             {
                 side = Random.Range(0, 4);
             }
+            //敵をだすポジションを渡す
+            Vector3 spawnPosition = GetSpawnPosition(side);
 
+            //プレイヤーと生成予定地点の距離を取得する
+            float kyori = Vector2.Distance(player.transform.position, spawnPosition);
+            //プレイヤーが近くにいたら湧く場所を変える
+            while (kyori < minSpawnDistance && retryCount < maxRetryCount)
+            {
+                // 生成座標を選び直す
+                spawnPosition = GetSpawnPosition(side);
+
+                kyori = Vector2.Distance(player.transform.position, spawnPosition);
+                retryCount++;//カウントを増やす
+
+            }
+            if (kyori > maxRetryCount)
+            {
+                continue;
+            }
+            //敵を現在座標に生成する(prefab、座標、回転)
+            Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+            aliveEnemyCount++;
             // 上から出現
             if (side == 0)
             {
-                y = maxY;
                 upCount++;
             }
             // 下から出現
             else if (side == 1)
             {
-                y = minY;
                 downCount++;
             }
             // 右から出現
             else if (side == 2)
             {
-                x = maxX;
                 rightCount++;
             }
             // 左から出現
             else if (side == 3)
             {
-                x = minX;
                 leftCount++;
             }
 
-            Vector3 spawnPosition = new Vector3(x, y, 0.0f);//生成座標を作る
-            //敵を現在座標に生成する(prefab、座標、回転)
-            Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
-            aliveEnemyCount++;
         }
+
     }
     //ウェーブごとに敵の構成を変えれるようにする
     void WaveEnemys()
     {
+        if (wave == 1)
+        {
+            DashEnemyCount = 1;
+            BowEnemyCount = 0;
+            SwordEnemyCount = 0;
 
+        }
+        else if (wave == 2)
+        {
+            DashEnemyCount = 2;
+            BowEnemyCount = 0;
+            SwordEnemyCount = 1;
+        }
+        else if (wave == 3)
+        {
+            DashEnemyCount = 2;
+            BowEnemyCount = 1;
+            SwordEnemyCount = 2;
+        }
 
+    }
+    //敵の出現位置を渡す関数
+    Vector3 GetSpawnPosition(int side)
+    {
+        //ランダムな範囲
+        float x = Random.Range(minX, maxX); //取得した座標の保存(最小、最大)
+        float y = Random.Range(minY, maxY); //取得した座標の保存
 
-
+        // 上から出現
+        if (side == 0)
+        {
+            y = maxY;
+        }
+        // 下から出現
+        else if (side == 1)
+        {
+            y = minY;
+        }
+        // 右から出現
+        else if (side == 2)
+        {
+            x = maxX;
+        }
+        // 左から出現
+        else if (side == 3)
+        {
+            x = minX;
+        }
+        //返す
+        return new Vector3(x, y, 0.0f);
     }
 }
