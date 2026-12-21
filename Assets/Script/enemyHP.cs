@@ -39,4 +39,11 @@ public class enemyHP : MonoBehaviour
             Damage(30.0f);// ダメージを受ける処理
         }
     }
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("player"))
+        {
+            Damage(30.0f);//仮のダメージ処理
+        }
+    }
 }
