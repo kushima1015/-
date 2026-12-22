@@ -2,16 +2,33 @@ using UnityEngine;
 
 public class enemySpawner : MonoBehaviour
 {
-
     GameObject player;//player参照用変数
+
+    [System.Serializable]
+    public class WaveSetting//ウェーブごとに出てくる敵の設定
+    {
+        public int dashCount;
+        public int bowCount;
+        public int swordCount;
+        public int bossCount;
+    }
+    [Header("ウェーブごとの設定")]
+    public WaveSetting[] waveSettings;
+
+    [Header("ウェーブの管理")]
+    public int wave = 1;//現在のウェーブ数
+    public int maxWaves;//最大ウェーブ数
+    public float waveTime;//ウェーブの休憩時間
 
     [Header("敵の生成設定")]
     public GameObject DashEnemys;  // 突進型の敵
     public GameObject BowEnemys;   // 弓型の敵
     public GameObject SwordEnemys; // 剣型の敵
+    public GameObject Boss; // ボス
     public int DashEnemyCount;//生成する敵の数
     public int BowEnemyCount;//生成する敵の数
     public int SwordEnemyCount;//生成する敵の数
+    public int BossEnemyCount;
     public int aliveEnemyCount = 0;//敵が生成されたときに増える
 
     [Header("敵の生成範囲")]
@@ -20,11 +37,6 @@ public class enemySpawner : MonoBehaviour
     public float minY; // Y座標の最小値
     public float maxY; // Y座標の最大値
     public float minSpawnDistance; // プレイヤーと敵の生成位置の最低距離
-
-    [Header("ウェーブの管理")]
-    public int wave = 1;//現在のウェーブ数
-    public int maxWaves;//最大ウェーブ数
-    public float waveTime;//ウェーブの休憩時間
 
     float waveTimer = 0.0f;//ウェーブの休憩時間を保存する変数
 
@@ -44,13 +56,13 @@ public class enemySpawner : MonoBehaviour
     {
         player = GameObject.FindWithTag("player");//playerを取得する
         aliveEnemyCount = 0;//カウントリセット
-
-        WaveEnemys();//ウェーブごとぼ敵の数を設定する
-
+        maxWaves = waveSettings.Length;//配列の要素数を最大ウェーブ数にする
+        WaveEnemys();
         //敵の種類と生成数を関数に渡す
         SpawnEnemy(DashEnemys, DashEnemyCount);
         SpawnEnemy(BowEnemys, BowEnemyCount);
         SpawnEnemy(SwordEnemys, SwordEnemyCount);
+        SpawnEnemy(Boss, BossEnemyCount);
     }
 
     // Update is called once per frame
@@ -76,6 +88,7 @@ public class enemySpawner : MonoBehaviour
                     SpawnEnemy(DashEnemys, DashEnemyCount);
                     SpawnEnemy(BowEnemys, BowEnemyCount);
                     SpawnEnemy(SwordEnemys, SwordEnemyCount);
+                    SpawnEnemy(Boss, BossEnemyCount);
 
                     waveTimer = 0.0f;//タイマーリセット
                 }
@@ -116,9 +129,9 @@ public class enemySpawner : MonoBehaviour
                 retryCount++;//カウントを増やす
 
             }
-            if (kyori > maxRetryCount)
+            if (kyori < minSpawnDistance)
             {
-                continue;
+                continue;//生成を見送る
             }
             //敵を現在座標に生成する(prefab、座標、回転)
             Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
@@ -150,25 +163,10 @@ public class enemySpawner : MonoBehaviour
     //ウェーブごとに敵の構成を変えれるようにする
     void WaveEnemys()
     {
-        if (wave == 1)
-        {
-            DashEnemyCount = 1;
-            BowEnemyCount = 0;
-            SwordEnemyCount = 0;
-
-        }
-        else if (wave == 2)
-        {
-            DashEnemyCount = 2;
-            BowEnemyCount = 0;
-            SwordEnemyCount = 1;
-        }
-        else if (wave == 3)
-        {
-            DashEnemyCount = 2;
-            BowEnemyCount = 1;
-            SwordEnemyCount = 2;
-        }
+        DashEnemyCount = waveSettings[wave - 1].dashCount;
+        BowEnemyCount = waveSettings[wave - 1].bowCount;
+        SwordEnemyCount = waveSettings[wave - 1].swordCount;
+        BossEnemyCount = waveSettings[wave - 1].bossCount;
 
     }
     //敵の出現位置を渡す関数
@@ -200,5 +198,10 @@ public class enemySpawner : MonoBehaviour
         }
         //返す
         return new Vector3(x, y, 0.0f);
+    }
+    void SpawnBoss(int count)
+    {
+
+
     }
 }

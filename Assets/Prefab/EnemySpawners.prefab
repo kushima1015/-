@@ -76,18 +76,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42a7b4d7880076741b01a4612bd3f394, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemySpawner
+  waveSettings:
+  - dashCount: 1
+    bowCount: 0
+    swordCount: 0
+    bossCount: 0
+  - dashCount: 1
+    bowCount: 1
+    swordCount: 1
+    bossCount: 0
+  - dashCount: 0
+    bowCount: 0
+    swordCount: 0
+    bossCount: 1
+  wave: 1
+  maxWaves: 3
+  waveTime: 2
   DashEnemys: {fileID: 5592369376279878704, guid: 49dced2d14ce66f41b9d72f080b8a35e, type: 3}
   BowEnemys: {fileID: 221846304404529161, guid: e760f80e03884c6409ad2ca0542435d3, type: 3}
   SwordEnemys: {fileID: 7430515199305315746, guid: 5957233588078634a9319250f598c4e2, type: 3}
+  Boss: {fileID: 6371304999953461763, guid: 37f053804fa24a348a2982071709955a, type: 3}
   DashEnemyCount: 4
   BowEnemyCount: 3
   SwordEnemyCount: 2
+  BossEnemyCount: 0
   aliveEnemyCount: 0
   minX: -8.7
   maxX: 8.7
   minY: -4.7
   maxY: 4.7
   minSpawnDistance: 1.5
-  wave: 1
-  maxWaves: 3
-  waveTime: 2
