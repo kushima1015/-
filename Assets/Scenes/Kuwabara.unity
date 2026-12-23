@@ -396,6 +396,22 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3463761394593795328, guid: 3bf5a8316a5236b439f7dc57a45fcaeb, type: 3}
+      propertyPath: bossMaxX
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463761394593795328, guid: 3bf5a8316a5236b439f7dc57a45fcaeb, type: 3}
+      propertyPath: bossMaxY
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463761394593795328, guid: 3bf5a8316a5236b439f7dc57a45fcaeb, type: 3}
+      propertyPath: bossMinX
+      value: -8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463761394593795328, guid: 3bf5a8316a5236b439f7dc57a45fcaeb, type: 3}
+      propertyPath: bossMinY
+      value: -4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3463761394593795328, guid: 3bf5a8316a5236b439f7dc57a45fcaeb, type: 3}
       propertyPath: waveSettings.Array.data[0].bossCount
       value: 1
       objectReference: {fileID: 0}

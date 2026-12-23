@@ -38,6 +38,12 @@ public class enemySpawner : MonoBehaviour
     public float maxY; // Y座標の最大値
     public float minSpawnDistance; // プレイヤーと敵の生成位置の最低距離
 
+    [Header("ボスの生成範囲")]
+    public float bossMinX;
+    public float bossMaxX;
+    public float bossMinY;
+    public float bossMaxY;
+
     float waveTimer = 0.0f;//ウェーブの休憩時間を保存する変数
 
     //生成たした場所を保存する変数
@@ -62,7 +68,7 @@ public class enemySpawner : MonoBehaviour
         SpawnEnemy(DashEnemys, DashEnemyCount);
         SpawnEnemy(BowEnemys, BowEnemyCount);
         SpawnEnemy(SwordEnemys, SwordEnemyCount);
-        SpawnEnemy(Boss, BossEnemyCount);
+        SpawnBoss(BossEnemyCount);
     }
 
     // Update is called once per frame
@@ -88,7 +94,7 @@ public class enemySpawner : MonoBehaviour
                     SpawnEnemy(DashEnemys, DashEnemyCount);
                     SpawnEnemy(BowEnemys, BowEnemyCount);
                     SpawnEnemy(SwordEnemys, SwordEnemyCount);
-                    SpawnEnemy(Boss, BossEnemyCount);
+                    SpawnBoss(BossEnemyCount);
 
                     waveTimer = 0.0f;//タイマーリセット
                 }
@@ -199,9 +205,41 @@ public class enemySpawner : MonoBehaviour
         //返す
         return new Vector3(x, y, 0.0f);
     }
+    //------------------------------------------------------------------------------------------------
+    //ボスをプレイヤーの反対方向に出す
     void SpawnBoss(int count)
     {
+        float centerX = (bossMinX + bossMaxX) / 2; //取得した座標の保存(最小、最大)
+        float centerY = (bossMinY + bossMaxY) / 2; //取得した座標の保存
 
+        float X;
+        float Y;
+        for (int i = 0; i < count; i++)
+        {
+            if (player.transform.position.x < centerX)
+            {
+                X = bossMaxX;
+            }
+            else
+            {
+                X = bossMinX;
+            }
+            if (player.transform.position.y < centerY)
+            {
+                Y = bossMaxY;
+            }
+            else
+            {
+                Y = bossMinY;
+            }
+            //敵をだすポジションを渡す
+            Vector3 spawnPosition = new Vector3(X, Y, 0.0f);
+
+            //敵を現在座標に生成する(prefab、座標、回転)
+            Instantiate(Boss, spawnPosition, Quaternion.identity);
+            aliveEnemyCount++;
+
+        }
 
     }
 }
