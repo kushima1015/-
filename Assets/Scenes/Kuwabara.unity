@@ -154,6 +154,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::playerHP
   maxLife: 5
   life: 0
+  invincibleTime: 1
 --- !u!114 &498460145
 MonoBehaviour:
   m_ObjectHideFlags: 0
