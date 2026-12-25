@@ -20,6 +20,9 @@ public class player : MonoBehaviour
         else //isDash == falseのとき
         {
             movePlayer();//プレイヤー移動に関する関数
+
+            frontAttack();//手裏剣攻撃
+
             dashCoolTimer -= Time.deltaTime;//クールタイムを減らす
             dashCoolTimer = Mathf.Clamp(dashCoolTimer, 0.0f, dashCoolTime);//下限
         }
@@ -110,5 +113,28 @@ public class player : MonoBehaviour
         pos.x = Mathf.Clamp(pos.x, minX, maxX);
         pos.y = Mathf.Clamp(pos.y, minY, maxY);
         transform.position = pos;//座標の反映
+    }
+    //前方直線攻撃------------------------------------------------------------------------------------------
+    [Header("手裏剣攻撃の設定")]
+    public float shurikenOffset; // 敵の中心から剣を生成する距離
+
+    public GameObject playerShuriken; // 生成する剣攻撃のPrefab
+
+    float angle;//角度を保存する変数
+    void frontAttack()
+    {
+        angle = Mathf.Atan2(keepDirection.y, keepDirection.x) * Mathf.Rad2Deg;
+
+        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        {
+            //剣を敵の現在座標に生成する(prefab、座標、回転)
+            GameObject PLshuriken = Instantiate(
+                playerShuriken,
+                transform.position + new Vector3(keepDirection.x * shurikenOffset, keepDirection.y * shurikenOffset, 0.0f),//出す位置と方向
+                Quaternion.Euler(0.0f, 0.0f, angle));//求めた角度に回転する
+            //生成した手裏剣に発射方向を渡す
+            PLshuriken.GetComponent<playerShuriken>().shurikenDirection = keepDirection;
+
+        }
     }
 }

@@ -134,7 +134,7 @@ GameObject:
   - component: {fileID: 498460145}
   - component: {fileID: 498460144}
   m_Layer: 0
-  m_Name: Player
+  m_Name: player
   m_TagString: player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -176,6 +176,8 @@ MonoBehaviour:
   maxX: 8.5
   minY: -4.6
   maxY: 4.6
+  shurikenOffset: 0
+  playerShuriken: {fileID: 8957574511648767741, guid: f9a6819456e0d5e498f51d56e83abd39, type: 3}
 --- !u!58 &498460146
 CircleCollider2D:
   m_ObjectHideFlags: 0
